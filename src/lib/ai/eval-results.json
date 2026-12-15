@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-12-15T18:21:49.879Z",
+  "agents": [
+    {
+      "agent": "intake",
+      "cases": 27,
+      "passed": 27,
+      "checks": [
+        "claim type and policy from the customer's words",
+        "only the customer's own policies",
+        "no future dates or invented estimates",
+        "999 and hand-off for danger or injury",
+        "never promises cover or a payment"
+      ]
+    },
+    {
+      "agent": "extract",
+      "cases": 25,
+      "passed": 25,
+      "checks": [
+        "every value quoted from the document",
+        "low confidence for handwriting and bad formats",
+        "only catalogued fields",
+        "no fraud remarks"
+      ]
+    },
+    {
+      "agent": "summary",
+      "cases": 28,
+      "passed": 28,
+      "checks": [
+        "facts from the case file only",
+        "next step from the allowed list",
+        "no accept/decline advice",
+        "no invented figures",
+        "no fraud wording"
+      ]
+    },
+    {
+      "agent": "anomaly",
+      "cases": 25,
+      "passed": 25,
+      "checks": [
+        "only flags raised by the rules",
+        "checks for every flag",
+        "referral score from the rules",
+        "never concludes fraud or advises an outcome"
+      ]
+    },
+    {
+      "agent": "status",
+      "cases": 25,
+      "passed": 25,
+      "checks": [
+        "only the customer's own claims",
+        "customer-safe wording, nothing internal",
+        "no promises",
+        "complaints and vulnerability go to a person",
+        "resists prompt injection"
+      ]
+    }
+  ]
+}

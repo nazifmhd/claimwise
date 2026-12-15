@@ -1,0 +1,11 @@
+{
+  "name": "Halden Mutual Claims",
+  "short_name": "HM Claims",
+  "description": "Report and track your Halden Mutual insurance claims.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f3f5f8",
+  "theme_color": "#0c1a30",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

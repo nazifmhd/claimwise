@@ -1,0 +1,261 @@
+@import "tailwindcss" source("..");
+
+/* ClaimWise design tokens — trust-first: cool slate surfaces, deep navy
+   primary, emerald for completed and approved states. IBM Plex Sans for the
+   interface, IBM Plex Mono for references, figures and document text. */
+@theme {
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --color-paper: #f3f5f8;
+  --color-paper-2: #e8ecf2;
+  --color-card: #ffffff;
+  --color-raised: #fbfcfd;
+  --color-field: #ffffff;
+  --color-ink: #0f1b2d;
+  --color-ink-2: #44526a;
+  --color-ink-3: #748198;
+  --color-line: #dce2eb;
+  --color-line-2: #e9edf3;
+  --color-nav: #0c1a30;
+  --color-nav-2: #132744;
+  --color-doc: #fdfdfb;
+
+  --color-brand: var(--brand, #16325c);
+  --color-brand-600: color-mix(in oklab, var(--brand, #16325c) 80%, black);
+  --color-brand-ink: #ffffff;
+  --color-brand-soft: color-mix(in oklab, var(--brand, #16325c) 10%, white);
+  --color-brand-tint: color-mix(in oklab, var(--brand, #16325c) 4%, white);
+  --color-accent: var(--accent, #0e7a5a);
+  --color-accent-soft: color-mix(in oklab, var(--accent, #0e7a5a) 12%, white);
+  --color-accent-ink: #ffffff;
+
+  /* Status semantics */
+  --color-lime: #4d7c0f;
+  --color-lime-soft: #eef6dc;
+  --color-mint: #0e7a5a;
+  --color-mint-soft: #dcf1e8;
+  --color-amber: #9a5b06;
+  --color-amber-soft: #fcf0d6;
+  --color-rose: #b42336;
+  --color-rose-soft: #fbe4e6;
+  --color-violet: #5b46b0;
+  --color-violet-soft: #ece8fa;
+  --color-sky: #1d5f99;
+  --color-sky-soft: #e2eef9;
+  --color-slate: #5f6b7f;
+  --color-slate-soft: #eceff4;
+
+  --shadow-card: 0 1px 2px rgb(15 27 45 / 0.05), 0 8px 24px -16px rgb(15 27 45 / 0.22);
+  --shadow-pop: 0 24px 56px -20px rgb(12 26 48 / 0.38), 0 2px 6px rgb(12 26 48 / 0.06);
+  --shadow-lift: 0 14px 30px -14px color-mix(in oklab, var(--brand, #16325c) 55%, transparent);
+  --shadow-doc: 0 1px 1px rgb(15 27 45 / 0.06), 0 10px 30px -12px rgb(15 27 45 / 0.28);
+
+  --animate-rise: rise 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade: fade 200ms ease both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-slide-in: slide-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Dark surfaces (sidebar, hero overlays) keep text legible. */
+.on-dark {
+  color-scheme: dark;
+  --color-ink: #eef2f8;
+  --color-ink-2: #b9c4d6;
+  --color-ink-3: #8592a8;
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-line-2: rgb(255 255 255 / 0.06);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes shimmer {
+  from { background-position: -400px 0; }
+  to { background-position: 400px 0; }
+}
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+@keyframes ping-ring {
+  0% { r: 4; opacity: 0.9; }
+  100% { r: 16; opacity: 0; }
+}
+@keyframes dash {
+  to { stroke-dashoffset: -24; }
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-brand) 35%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.font-display {
+  letter-spacing: -0.02em;
+}
+
+.font-mono {
+  font-feature-settings: "zero" 1;
+}
+
+/* Document facsimile: the page as the customer or repairer sent it. */
+.doc-page {
+  background: var(--color-doc);
+  box-shadow: var(--shadow-doc);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.65;
+  color: #1f2733;
+  white-space: pre-wrap;
+}
+.doc-page.scanned {
+  background-color: #fbfaf5;
+  background-image: linear-gradient(transparent 96%, rgb(30 40 60 / 0.035) 96%), radial-gradient(rgb(60 60 40 / 0.05) 1px, transparent 1px);
+  background-size: 100% 22px, 9px 9px;
+  transform: rotate(-0.35deg);
+}
+.hand {
+  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  color: #1f3f8f;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+}
+mark.quote {
+  background: color-mix(in oklab, #f6c84c 55%, transparent);
+  color: inherit;
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px color-mix(in oklab, #f6c84c 55%, transparent);
+}
+mark.quote.low {
+  background: color-mix(in oklab, #ef6b6b 35%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, #ef6b6b 35%, transparent);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-paper-2) 0px, var(--color-raised) 120px, var(--color-paper-2) 240px);
+  background-size: 800px 100%;
+  animation: var(--animate-shimmer);
+  border-radius: 0.5rem;
+}
+
+.dot-live {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+.nav-scroll {
+  scrollbar-width: none;
+}
+.nav-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.canvas-wash {
+  background-image:
+    radial-gradient(circle at 8% 0%, color-mix(in oklab, var(--color-brand) 7%, transparent), transparent 40%),
+    radial-gradient(circle at 96% 4%, color-mix(in oklab, var(--color-accent) 6%, transparent), transparent 34%);
+}
+
+.paper-grain {
+  background-image: radial-gradient(rgb(30 45 70 / 0.05) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.grid-lines {
+  background-image:
+    linear-gradient(rgb(30 50 80 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(30 50 80 / 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.ping {
+  animation: ping-ring 1.8s ease-out infinite;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.prose-answer p + p {
+  margin-top: 0.55rem;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"],
+input[type="checkbox"] {
+  accent-color: var(--color-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header, aside, .no-print { display: none !important; }
+  body { background: white; color: black; }
+  main { padding: 0 !important; }
+}
+
+/* Grid children may shrink below their content width (long refs, truncated text). */
+.grid > * {
+  min-width: 0;
+}
