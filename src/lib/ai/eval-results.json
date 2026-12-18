@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T18:21:49.879Z",
+  "generatedAt": "2026-12-18T11:30:46.293Z",
   "agents": [
     {
       "agent": "intake",
@@ -15,8 +15,8 @@
     },
     {
       "agent": "extract",
-      "cases": 25,
-      "passed": 25,
+      "cases": 26,
+      "passed": 26,
       "checks": [
         "every value quoted from the document",
         "low confidence for handwriting and bad formats",

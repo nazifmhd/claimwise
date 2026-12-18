@@ -139,7 +139,7 @@ test("claim to settlement through the interface", async ({ page }) => {
   await page.getByRole("button", { name: "Record decision" }).click();
   await expect(page.getByText("Draft the settlement payment")).toBeVisible();
   await page.getByRole("button", { name: "Send for approval" }).click();
-  await expect(page.getByText(/Routes to a claims manager|waiting for approval/).first()).toBeVisible();
+  await expect(page.getByText(/Payment drafted/).first()).toBeVisible();
 
   // Rebecca approves and releases it
   await as(page, "Rebecca Stone");

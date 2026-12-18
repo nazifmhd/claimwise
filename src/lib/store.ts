@@ -13,7 +13,7 @@ import { can, PermissionError, type Permission } from "./rbac";
 import { CLAIM_TYPES, TEMPLATES } from "./catalog";
 import type { DocContent } from "./docs";
 import { approvalBlock, canMove, complexityFor, coverageOf, decisionBlockers, detectFlags, inForce, isOpen, routeHandler, settlement } from "./rules";
-import { addDays, clockNow, fmtDate, gbp, isoDate, nowIso, round2, setClock, uuid } from "./util";
+import { addDays, clockNow, fmtDate, gbp, isoDate, normSortCode, nowIso, round2, setClock, uuid } from "./util";
 
 export interface Session {
   userId: string | null;
@@ -631,6 +631,7 @@ export const useStore = create<Store>()(
           if (!dec || dec.outcome === "Decline" || dec.status !== "Recorded") return block("payment", null, "Record an accept or partial decision first");
           if (dec.settlement <= 0) block("payment", null, "Nothing is payable on this decision");
           if (s.payments.some((p) => p.claimId === claimId && ["Draft", "Pending approval", "Approved", "Released"].includes(p.status))) block("payment", null, "There's already a payment for this settlement");
+          input = { ...input, sortCode: normSortCode(input.sortCode), account: input.account.replace(/\s/g, "") };
           if (!input.payee.trim()) block("payment", null, "Enter the payee");
           if (!/^\d{2}-\d{2}-\d{2}$/.test(input.sortCode.trim())) block("payment", null, "Sort code must look like 12-34-56");
           if (!/^\d{8}$/.test(input.account.trim())) block("payment", null, "Account number must be 8 digits");

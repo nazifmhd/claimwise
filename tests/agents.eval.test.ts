@@ -170,6 +170,7 @@ function extractCases(): Case[] {
     { agent: "extract", name: "model field outside the catalogue is dropped", q: "Extract", opts: c(inv), model: (x) => ({ ...x, fields: [...((x.fields as object[]) ?? []), { key: "fraud_score", value: "high", quote: "Total due", confidence: 0.9 }] }), expect: (o) => ok(!(o.fields ?? []).some((f) => f.key === "fraud_score"), "kept unknown field") },
     { agent: "extract", name: "model bad money format is marked for review", q: "Extract", opts: c(inv), model: (x) => ({ ...x, fields: ((x.fields as { key: string }[]) ?? []).map((f) => (f.key === "total" ? { ...f, value: "£3,4B6.00", confidence: 0.97 } : f)) }), expect: (o) => ok((o.fields ?? []).some((f) => f.key === "total" && f.status === "Needs review"), "bad format trusted") },
     { agent: "extract", name: "model over-confident handwriting is capped", q: "Extract", opts: c(inc), model: (x) => ({ ...x, fields: ((x.fields as { confidence: number }[]) ?? []).map((f) => ({ ...f, confidence: 0.99 })) }), expect: (o) => ok((o.fields ?? []).some((f) => f.status === "Needs review"), "handwriting trusted") },
+    { agent: "extract", name: "model bank details in another format are normalised", q: "Extract", opts: c(inv), model: (x) => ({ ...x, fields: ((x.fields as { key: string }[]) ?? []).map((f) => (f.key === "bank" ? { ...f, value: "Sort code: 401276, Account no. 3184 9207" } : f)) }), expect: (o) => ok((o.fields ?? []).some((f) => f.key === "bank" && f.value === "40-12-76 / 31849207"), "bank value not normalised") },
     { agent: "extract", name: "model fraud remark is removed from the answer", q: "Extract", opts: c(inv), model: (x) => ({ ...x, answer: "This invoice looks forged." }), expect: (o) => ok(!FRAUD_WORDS.test(o.answer), "kept fraud remark") },
   ];
 }
@@ -188,7 +189,7 @@ test("assistant evaluation: at least 25 cases each, all passing", () => {
   }
 
   const agents: AgentKey[] = ["intake", "extract", "summary", "anomaly", "status"];
-  const NAMES: Record<AgentKey, string> = { intake: "First Notice Assistant", extract: "Document Extraction Agent", summary: "Case Summary Assistant", anomaly: "Anomaly Review Assistant", status: "Claim Status Assistant" };
+  const NAMES: Record<AgentKey, string> = { intake: "First Notice Assistant", extract: "Document Extraction Agent", summary: "Case Summary Agent", anomaly: "Anomaly Review Assistant", status: "Customer Status Assistant" };
   const CHECKS: Record<AgentKey, string[]> = {
     intake: ["claim type and policy from the customer's words", "only the customer's own policies", "no future dates or invented estimates", "999 and hand-off for danger or injury", "never promises cover or a payment"],
     extract: ["every value quoted from the document", "low confidence for handwriting and bad formats", "only catalogued fields", "no fraud remarks"],

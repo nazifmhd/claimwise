@@ -8,6 +8,7 @@ import type { RawOutput } from "./agents";
 import { CLAIM_TYPES, FIELD_DEFS, FORMAT_OK, FRAUD_ASSERT } from "../catalog";
 import { extractFields, quoteIn } from "../docs";
 import { missingFor, type FnolParse } from "../rules";
+import { parseBank } from "../util";
 
 export interface Source {
   id: string;
@@ -402,7 +403,12 @@ export function toOutput(agent: AgentKey, raw: Record<string, unknown>, sources:
         if (rb) fields.push(rb);
         continue;
       }
-      const value = m.value.trim().slice(0, 200);
+      let value = m.value.trim().slice(0, 200);
+      // Bank details are stored in one canonical shape ("12-34-56 / 12345678") so the payment form can use them.
+      if (k.key === "bank") {
+        const b = parseBank(value);
+        if (b) value = `${b.sortCode} / ${b.account}`;
+      }
       let conf = Math.max(0, Math.min(1, Number.isFinite(m.confidence) ? m.confidence : 0.5));
       // A value that isn't in its quote was inferred, not read: a person must check it.
       if (!norm(m.quote).includes(norm(value).replace(/\s*\/\s*/g, " ")) && !(k.key === "bank" && value.split("/").every((v) => norm(m.quote).includes(norm(v))))) conf = Math.min(conf, 0.5);

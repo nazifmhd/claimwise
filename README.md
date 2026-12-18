@@ -121,7 +121,7 @@ Complaints, bereavement, financial difficulty, injuries and danger are handed to
 ## Tests
 
 ```bash
-npm test             # workflow tests + assistant evaluation (130 cases)
+npm test             # workflow tests + assistant evaluation (131 cases)
 npm run test:e2e     # Playwright on a production build (port 3200, Edge)
 ```
 

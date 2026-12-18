@@ -8,7 +8,7 @@ import { can } from "@/lib/rbac";
 import { approvalBlock, claimDocs, coverageOf, customerOf, decisionBlockers, isOpen, settlement, userName } from "@/lib/rules";
 import { SECTIONS } from "@/lib/catalog";
 import { fieldValue, moneyOf } from "@/lib/docs";
-import { fmtDateTime, gbp, mask, money } from "@/lib/util";
+import { fmtDateTime, gbp, mask, money, parseBank } from "@/lib/util";
 import type { Claim, Outcome, PaymentDraft } from "@/lib/types";
 import { Badge, Button, Callout, Card, CardHeader, cx, done, Field, Input, Select, StatusBadge, Textarea } from "@/components/ui";
 
@@ -223,12 +223,12 @@ function PaymentForm({ claim: c, amount }: { claim: Claim; amount: number }) {
   const me = useMe()!;
   const cust = customerOf(s, c.customerId);
   const invoice = claimDocs(s, c.id).find((d) => d.extraction?.reviewedAt && fieldValue(d, "bank"));
-  const bank = invoice ? fieldValue(invoice, "bank")!.split(" / ") : null;
+  const bank = invoice ? parseBank(fieldValue(invoice, "bank")!) : null;
   const repairer = invoice ? fieldValue(invoice, "supplier") : null;
   const [type, setType] = useState<PaymentDraft["payeeType"]>(repairer ? "Repairer" : "Customer");
   const [payee, setPayee] = useState(repairer ?? cust.name);
-  const [sort, setSort] = useState(bank?.[0] ?? "");
-  const [acct, setAcct] = useState(bank?.[1] ?? "");
+  const [sort, setSort] = useState(bank?.sortCode ?? "");
+  const [acct, setAcct] = useState(bank?.account ?? "");
   const over = amount > me.authority;
 
   return (
@@ -256,8 +256,8 @@ function PaymentForm({ claim: c, amount }: { claim: Claim; amount: number }) {
                   setAcct("");
                 } else if (repairer) {
                   setPayee(repairer);
-                  setSort(bank?.[0] ?? "");
-                  setAcct(bank?.[1] ?? "");
+                  setSort(bank?.sortCode ?? "");
+                  setAcct(bank?.account ?? "");
                 }
               }}
             >

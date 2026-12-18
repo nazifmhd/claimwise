@@ -219,3 +219,19 @@ export function download(filename: string, content: string, type = "text/csv") {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+/** "401276", "40 12 76", "40-12-76" → "40-12-76"; anything else is returned trimmed. */
+export function normSortCode(v: string): string {
+  const d = v.replace(/[\s-]/g, "");
+  return /^\d{6}$/.test(d) ? `${d.slice(0, 2)}-${d.slice(2, 4)}-${d.slice(4)}` : v.trim();
+}
+
+/** Pulls a UK sort code and 8-digit account number out of free text, however it's written. */
+export function parseBank(text: string): { sortCode: string; account: string } | null {
+  const sc = text.match(/(?<!\d)(\d{2})[\s-]?(\d{2})[\s-]?(\d{2})(?!\d)/);
+  if (!sc) return null;
+  const rest = text.slice(0, sc.index) + " " + text.slice(sc.index! + sc[0].length);
+  const acct = rest.replace(/(\d)\s+(?=\d)/g, "$1").match(/(?<!\d)\d{8}(?!\d)/);
+  if (!acct) return null;
+  return { sortCode: `${sc[1]}-${sc[2]}-${sc[3]}`, account: acct[0] };
+}
